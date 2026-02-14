@@ -1,0 +1,346 @@
+:root {
+    --bg-color: #0b0e14;
+    --text-primary: #ffffff;
+    --text-secondary: #8b949e;
+    --accent-color: #3b5e9e;
+    /* Blue from screenshot */
+    --border-dashed: rgba(255, 255, 255, 0.2);
+    --font-family: 'Tajawal', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    direction: rtl;
+    overflow: hidden;
+    /* Prevent scrolling if not needed */
+}
+
+.main-container {
+    width: 100%;
+    /* Increased max-width slightly for desktop comfort, but kept contained */
+    max-width: 600px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    /* Slightly tighter gap */
+    text-align: center;
+    position: relative;
+    height: 100vh;
+    justify-content: center;
+}
+
+/* Header */
+header {
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+}
+
+.brand-title {
+    /* Responsive font size */
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+}
+
+.brand-subtitle {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* Scanner Area */
+.scanner-container {
+    width: 100%;
+    max-width: 450px;
+    /* Increased max-width for better usability */
+    /* Use aspect-ratio to maintain the rectangular look */
+    aspect-ratio: 16/10;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    /* Prevent shrinking too small on short screens */
+}
+
+.scanner-container:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.scanner-border {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    border: 2px dashed var(--border-dashed);
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+.scanner-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    z-index: 2;
+}
+
+.scanner-placeholder p {
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+/* Camera Feed matches container */
+#reader video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 16px;
+}
+
+/* Active State */
+.scanner-container.active .camera-feed {
+    display: block;
+}
+
+.scanner-container.active .scanner-placeholder {
+    display: none;
+}
+
+.scanner-container.valid {
+    border: 2px solid #238636;
+}
+
+.scanner-container.invalid {
+    border: 2px solid #da3633;
+    animation: shake 0.5s;
+}
+
+/* Buttons */
+.primary-btn {
+    width: 100%;
+    max-width: 450px;
+    /* Match scanner width */
+    height: 50px;
+    /* Fixed height for consistent hit area */
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-family);
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.primary-btn:hover {
+    background-color: #4a8ecf;
+}
+
+/* Logo */
+.logo-container {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    /* Move to bottom-left in RTL to match visual balance or strictly satisfy user request */
+    /* Screenshot had logo on the visual right. In RTL, "right" is the starting side? No, "right" is physical right. */
+    right: 2rem;
+    pointer-events: none;
+}
+
+.footer-logo {
+    width: clamp(80px, 15vw, 120px);
+    /* Responsive logo size */
+    opacity: 0.9;
+    height: auto;
+}
+
+/* SweetAlert Overrides */
+div:where(.swal2-container) div:where(.swal2-popup) {
+    background: #161b22 !important;
+    color: var(--text-primary) !important;
+    border: 1px solid #30363d;
+    font-family: var(--font-family) !important;
+}
+
+div:where(.swal2-container) h2:where(.swal2-title) {
+    color: var(--text-primary) !important;
+}
+
+/* Animation */
+@keyframes shake {
+
+    10%,
+    90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+
+    20%,
+    80% {
+        transform: translate3d(2px, 0, 0);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-4px, 0, 0);
+    }
+
+    40%,
+    60% {
+        transform: translate3d(4px, 0, 0);
+    }
+}
+
+/* Responsive adjustments for mobile/smaller heights */
+@media (max-height: 700px) {
+    .main-container {
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .brand-title {
+        font-size: 2.5rem;
+    }
+
+    .scanner-container {
+        max-width: 350px;
+    }
+
+    .primary-btn {
+        max-width: 350px;
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-container {
+        /* On very small screens, center the logo at bottom or keep it cornered but smaller */
+        bottom: 1.5rem;
+        right: 1.5rem;
+    }
+
+    .main-container {
+        /* Ensure content doesn't touch edges */
+        padding: 1.5rem;
+    }
+}
+
+:root {
+    --bg-color: #0d1117;
+    /* لون أغمق وأفخم */
+    --card-bg: rgba(22, 27, 34, 0.8);
+    --text-primary: #ffffff;
+    --text-secondary: #8b949e;
+    --accent-color: #3b82f6;
+    /* أزرق مشع أكثر */
+    --success-color: #238636;
+    --error-color: #da3633;
+    --font-family: 'Tajawal', sans-serif;
+}
+
+/* إضافة خلفية متدرجة ناعمة للصفحة */
+body {
+    background: radial-gradient(circle at top right, #161b22, #0d1117);
+    overflow-y: auto;
+    /* السماح بالتمرير في الجوال */
+}
+
+/* تحسين الحاوية الرئيسية لتكون كبطاقة عائمة */
+.main-container {
+    backdrop-filter: blur(10px);
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    height: auto;
+    min-height: 80vh;
+    margin: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* تأثير العنوان */
+.brand-title {
+    letter-spacing: 2px;
+    background: linear-gradient(to bottom, #fff, #8b949e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* تحسين منطقة الماسح */
+.scanner-container {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.scanner-container:active {
+    transform: scale(0.98);
+}
+
+/* خط الليزر المتحرك (UX Touch) */
+.scanner-placeholder::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent-color);
+    box-shadow: 0 0 15px var(--accent-color);
+    animation: scan-line 2s infinite linear;
+    display: none;
+}
+
+.scanner-container.active .scanner-placeholder::after {
+    display: block;
+}
+
+@keyframes scan-line {
+    0% {
+        top: 0;
+    }
+
+    100% {
+        top: 100%;
+    }
+}
+
+/* تحسين شكل الأزرار */
+.primary-btn {
+    background: linear-gradient(135deg, var(--accent-color), #2563eb);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    transition: all 0.3s ease;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
